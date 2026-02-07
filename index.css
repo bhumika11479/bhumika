@@ -1,0 +1,156 @@
+body{
+    background:beige;
+    margin: 0;
+}
+body {
+    background-color: rgb(175, 130, 180);
+}
+
+.container {
+    border: 30px rgb(24, 1, 36);
+    width: 200px;
+    padding: 20px 100px 20px 100px;
+    margin: 20px;
+    background-color: hsl(291, 40%, 53%);
+    color: rgb(76, 9, 9);
+    border-radius: 50px;
+    box-shadow: 20px 20px 5px rgb(56, 17, 59);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular';
+    font-weight:100px;
+    font-style:italic;
+    align-items:center;
+}
+
+.container button {
+    width: 100px;
+    height: 20px;
+    border-radius: 20px;
+    background-color: rgb(100, 229, 203);
+}
+body
+{
+background-color: rgb(233, 238, 236);
+    color: rgb(18, 18, 18);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: small;
+}
+
+.container {
+    border: 2px solid rgb(246, 9, 21);
+    width: 500px;
+    padding: 20px;
+    align-items: center;
+    background-color: rgb(141, 244, 220);
+    color: rgb(12, 12, 12);
+    border-radius: 50px;
+    box-shadow: 10px 10px 5px 5px rgb(101, 101, 244);
+}
+
+.container:hover {
+    box-shadow: 15px 15px 10px rgb(235, 9, 175);
+    background-color: rgb(140, 184, 245);
+}
+
+.container input {
+    width: 200px;
+    height: 30px;
+    text-align: center;
+    border-radius: 8px;
+    border: 2px solid red;
+    box-shadow: 10px 10px 10px rgb(244, 97, 97);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: 100px;
+    font-style: italic;
+    font-size: small;
+}
+.container input:hover {
+    box-shadow: 10px 10px rgb(94, 214, 206);
+    background-color: rgb(134, 174, 233);
+}
+
+.container label {
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: small;
+    font-variant: small-caps;
+    font-weight: bold;
+}
+
+.container label:hover {
+    color: brown;
+    text-shadow: 2px 2px 5px violet;
+}
+
+.container button {
+    width: 100px;
+    height: 30px;
+    border-radius: 10px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular',
+                 'Lucida Grande', 'Lucida Sans Unicode',
+                 Geneva, Verdana, sans-serif;
+    font-size: small;
+    font-weight: bold;
+}
+
+.container button:hover {
+    box-shadow: 5px 5px 5px rgb(149, 124, 241);
+    background-color: rgb(152, 238, 191);
+}
+
+.topic {
+    text-align: center;
+    background-color: rgb(197, 197, 245);
+    padding: 20px;
+    color: green;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular',
+                 'Lucida Grande', 'Lucida Sans Unicode',
+                 Geneva, Verdana, sans-serif;
+    font-size: small;
+    border-radius: 30px;
+    margin: 0px;
+}
+
+.topic:hover {
+    background-color: rgb(242, 159, 159);
+    box-shadow: 5px 5px 5px violet;
+}
+body{
+    background: linear-gradient(white,#e3f2fd);
+    font-family: Arial;
+}
+
+.theme{
+    border:2px solid #64b5f6;
+    background:white;
+    padding:10px;
+    margin:10px;
+    border-radius:8px;
+    text-align:center;
+}
+<style>
+.theme:hover{
+    background:#697e8e;
+    transform:scale(1.03);
+    transition:0.3s;
+}
+
+.footer{
+    background:#0d47a1;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+.theme:hover{
+    background:#e3f2fd;
+    transform:scale(1.03);
+    transition:0.3s;
+}
+
+img{
+    border-radius:8px;
+}
+
+.btn:hover{
+    opacity:0.8;
+}
+<style>

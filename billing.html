@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Arctic Bliss</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <style>
+    body { background: linear-gradient(white,#e3f2fd); font-family: Arial; min-height: 100vh; }
+    .nav-wrapper { background:#1976d2; }
+    .theme { border:2px solid #64b5f6; background:white; padding:20px; margin: 20px auto; border-radius:8px; max-width: 500px; }
+    .qty-btn { cursor: pointer; padding: 5px 15px; background: #1976d2; color: white; border: none; border-radius: 4px; font-weight: bold; }
+    .payment-box { border: 1px solid #ddd; padding: 10px; border-radius: 5px; margin-top: 15px; text-align: left; }
+     /* Fix for Materialize/Bootstrap conflicts */
+    .modal { background-color: transparent !important; box-shadow: none !important; border: none !important; }
+    </style>
+</head>
+<body>
+
+<nav>
+<div class="nav-wrapper">
+<a href="index.html" class="brand-logo center">🍦 Arctic Bliss</a>
+</div>
+</nav>
+
+<div class="container">
+<div class="theme">
+<h4 style="color:#0d47a1; text-align:center;">Final Bill</h4>
+<hr>
+ <div id="billDetails" style="font-size: 1.1rem;">
+<p><strong>Item:</strong> <span id="displayItem"></span></p>
+<p><strong>Base Price:</strong> ₹<span id="displayPrice"></span></p>
+<div class="d-flex align-items-center mb-3">
+<strong class="me-3">Quantity:</strong>
+<button class="qty-btn" onclick="updateQty(-1)">−</button>
+<span id="qtyText" class="mx-3" style="font-weight:bold; font-size:1.3rem;">1</span>
+<button class="qty-btn" onclick="updateQty(1)">+</button>
+</div>
+<hr>
+<h5><strong>Total Amount: ₹<span id="displayTotal"></span></strong></h5>
+</div>
+
+        <div class="payment-box">
+        <h6>Select Payment Mode:</h6>
+        <p><label><input name="payGroup" type="radio" checked /><span>UPI / Google Pay</span></label></p>
+        <p><label><input name="payGroup" type="radio" /><span>Cash on Delivery</span></label></p>
+        </div>
+
+<button class="btn blue w-100 mt-3" onclick="showConfirmation()">Pay Now</button>
+<a href="index.html" class="btn white black-text w-100 mt-2">Back to Home</a>
+</div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content" style="border-radius: 15px; padding: 20px; text-align: center;">
+ <div class="modal-body">
+<h3 style="color: #2e7d32;">✔ Payment Successful!</h3>
+<p style="font-size: 1.2rem;">Your delicious <strong><span id="modalItem"></span></strong> is being prepared.</p>
+                <p>Order ID: #AB-78652</p>
+                <hr>
+                <div class="d-grid gap-2">
+                    <button class="btn green" onclick="window.location.href='index.html'">Go to Home Page</button>
+                    <button class="btn blue" onclick="window.location.href='index.html'">Order More Items</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let basePrice = parseFloat(localStorage.getItem("itemPrice")) || 0;
+    let itemName = localStorage.getItem("orderedItem") || "Ice Cream";
+    let quantity = 1;
+
+    function init() {
+        if (!basePrice) {
+            document.querySelector(".theme").innerHTML = "<h5>No item selected!</h5><a href='index.html'>Go Back</a>";
+            return;
+        }
+        document.getElementById("displayItem").innerText = itemName;
+        document.getElementById("displayPrice").innerText = basePrice;
+        calculateTotal();
+    }
+
+    function updateQty(change) {
+        quantity += change;
+        if (quantity < 1) quantity = 1;
+        document.getElementById("qtyText").innerText = quantity;
+        calculateTotal();
+    }
+
+    function calculateTotal() {
+        let total = (basePrice * quantity).toFixed(2);
+        document.getElementById("displayTotal").innerText = total;
+    }
+
+    function showConfirmation() {
+        document.getElementById("modalItem").innerText = itemName;
+        
+        var myModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+        myModal.show();
+    }
+
+    init();
+</script>
+
+</body>
+</html>
